@@ -1,0 +1,24 @@
+services:
+  dsh:
+    image: local/deepseek-harness:${DSH_VERSION:-0.2.2-rc.5}
+    build:
+      context: .
+      args:
+        DSH_VERSION: ${DSH_VERSION:-0.2.2-rc.5}
+    init: true
+    restart: unless-stopped
+    environment:
+      DSH_LAN_IP: ${DSH_LAN_IP:-127.0.0.1}
+    ports:
+      - "0.0.0.0:3080:3080"
+    volumes:
+      - type: bind
+        source: ${HOME}/workspace/dsh_home/dsh-data
+        target: /home/node/.dsh
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOME}/workspace/dsh_home/workspace
+        target: /workspace
+        bind:
+          create_host_path: false

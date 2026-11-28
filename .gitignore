@@ -1,0 +1,6 @@
+.env
+.env.*
+.learnings/
+dsh-data/
+workspace/
+.DS_Store
